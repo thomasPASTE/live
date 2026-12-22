@@ -54,6 +54,12 @@
 .ks-valg{grid-template-columns:1fr;gap:8px}
 }
 
+/* Varsler fra VDO.Ninja */
+.ks-gjest #modalBackdrop{background:#000a!important}
+.ks-gjest .alertModal{border-radius:26px!important;background:var(--ks-flate)!important;color:var(--ks-tekst)!important;border:0!important}
+.ks-gjest .alertModal .alertModalInner{background:none!important;color:var(--ks-tekst)!important;font:600 16px/1.45 var(--ks-brod)!important}
+.ks-gjest .alertModal .modalClose{color:var(--ks-tekst)!important}
+
 /* Etter Bli med */
 .ks-linje{position:fixed;z-index:20;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:10px 18px 10px 14px;border-radius:18px;background:#1f1e1be6;color:#f5f2ed;font:500 14px/1.35 var(--ks-brod);pointer-events:none}
 .ks-linje svg{height:28px;width:auto;flex:none}

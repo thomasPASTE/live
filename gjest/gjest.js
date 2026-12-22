@@ -24,6 +24,41 @@
 
 	var LOGO = '<svg viewBox="0 0 40.6 46.9" aria-hidden="true"><path fill="#f7b912" d="M30.4 17.6 40.6 11.7 20.4 0 0 11.7V35.1L20.4 46.9 40.6 35.1Z"/><path fill="#cc8a08" d="M0 11.7 20.4 23.4 0 35.1ZM30.4 17.6 40.6 35.1 20.4 46.9 10.2 29.3Z"/></svg>';
 
+	// Lenken ber om nøyaktig 1920x1080. Et kamera som bare gir 720p (mange bærbare), ble da avvist, og gjesten kom ikke inn.
+	// Nå prøves kameraet én gang til med det nærmeste det kan.
+	var md = navigator.mediaDevices;
+	if (md && md.getUserMedia) {
+		var hent = md.getUserMedia.bind(md);
+		md.getUserMedia = function (krav) {
+			return hent(krav).catch(function (e) {
+				var v = krav && krav.video;
+				if (!e || e.name !== "OverconstrainedError" || !v || typeof v !== "object") throw e;
+				var mykt = Object.assign({}, v), endret = false;
+				["width", "height", "frameRate"].forEach(function (n) {
+					if (v[n] && typeof v[n] === "object" && v[n].exact !== undefined) { mykt[n] = { ideal: v[n].exact }; endret = true; }
+				});
+				if (!endret) throw e;
+				return hent(Object.assign({}, krav, { video: mykt }));
+			});
+		};
+	}
+
+	// Feilene gjesten kan møte, på norsk og med det gjesten kan gjøre
+	var FEIL = [
+		[/permission|denied|allow/i, "Nettleseren har ikke tilgang til kameraet og mikrofonen.\n\nTrykk på ikonet til venstre for adressen, si ja til begge, og last siden inn på nytt."],
+		[/in use|already|closing existing tabs/i, "Kameraet er i bruk et annet sted.\n\nLukk andre programmer og faner som bruker det, og last siden inn på nytt."],
+		[/camera failed|resolution and frameRate|Unknown error|timed? ?out/i, "Får ikke tak i kameraet.\n\nVelg et annet kamera i lista, eller last siden inn på nytt."],
+	];
+	var varsle = window.warnUser;
+	if (typeof varsle === "function") {
+		window.warnUser = function (tekst) {
+			var arg = Array.prototype.slice.call(arguments);
+			var treff = FEIL.filter(function (f) { return f[0].test(String(tekst)); })[0];
+			if (treff) arg[0] = treff[1];
+			return varsle.apply(this, arg);
+		};
+	}
+
 	function lag(tagg, klasse, tekst) {
 		var e = document.createElement(tagg);
 		if (klasse) e.className = klasse;
