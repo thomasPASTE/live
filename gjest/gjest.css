@@ -1,0 +1,69 @@
+/* Gjestesiden for Komplett Studio · bare når gjest.js har satt ks-gjest (se der).
+   Dag- og nattpaletten fra streamen, Barlow på titler, Inter ellers, gult på handlingen. */
+@font-face{font-family:KsTittel;font-weight:900;font-display:swap;src:url(barlow-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:KsTekst;font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:KsTekst;font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format("woff2")}
+.ks-gjest{color-scheme:light dark;--ks-bg:#f5f2ed;--ks-flate:#fff;--ks-tekst:#1f1e1b;--ks-dempet:#706b61;--ks-kant:#e3ded5;--ks-ok:#1b854a;--ks-titler:KsTittel,"Segoe UI",system-ui,sans-serif;--ks-brod:KsTekst,"Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.ks-gjest{--ks-bg:#1f1e1b;--ks-flate:#2b2a26;--ks-tekst:#f5f2ed;--ks-dempet:#a8a49b;--ks-kant:#3d3b36;--ks-ok:#36cc78}}
+.ks-gjest,.ks-gjest body{background:var(--ks-bg)!important;color:var(--ks-tekst)}
+.ks-gjest #header,.ks-gjest #info,.ks-gjest #mainmenu #container-3~*,.ks-gjest #translateButton,.ks-gjest #languages,.ks-gjest #calendarButton,.ks-gjest #helpbutton,.ks-gjest #reportbutton{display:none!important}
+
+.ks-gjest #mainmenu{background:none!important;min-height:100vh;min-height:100dvh}
+.ks-gjest #container-3{position:static!important;display:flex!important;flex-direction:column;justify-content:center;box-sizing:border-box;width:100%!important;max-width:688px!important;height:auto!important;min-height:100vh;min-height:100dvh;margin:0 auto!important;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--ks-tekst)!important;font:500 16px/1.45 var(--ks-brod)!important;text-align:left!important;cursor:default!important;overflow:visible!important;animation:none!important;transform:none!important}
+.ks-gjest #container-3>h2,.ks-gjest #container-3 br,.ks-gjest #infof:empty,.ks-gjest #videoMenu,.ks-gjest #audioMenu,.ks-gjest #headphonesDiv,.ks-gjest #effectsDiv,.ks-gjest #avatarDiv,.ks-gjest #videoSettings,.ks-gjest #container-3 .outer.close,.ks-gjest #container-3 #guestTips{display:none!important}
+.ks-gjest #add_camera_inner{display:flex!important;flex-direction:column;gap:14px;margin:0!important;padding:0!important;width:100%!important;height:auto!important;max-width:none!important;position:static!important;background:none!important}
+.ks-gjest #add_camera_inner>p{margin:0!important;padding:0!important}
+
+.ks-topp{display:flex;align-items:center;gap:12px;font:600 15px/1.3 var(--ks-brod);color:var(--ks-dempet)}
+.ks-topp svg{height:26px;width:auto;flex:none}
+.ks-tittel{font:900 46px/1 var(--ks-titler)!important;letter-spacing:-.01em;margin:18px 0 16px!important;padding:0!important;color:var(--ks-tekst)!important;text-align:left!important}
+.ks-bilde{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:var(--ks-flate)}
+.ks-gjest .ks-bilde #previewWebcam{position:absolute!important;inset:0;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;object-fit:cover!important;background:none!important;box-shadow:none!important}
+.ks-bildetekst{position:absolute;inset:auto 0 0;padding:60px 20px 16px;background:linear-gradient(transparent,#000a);color:#fff;pointer-events:none}
+.ks-bildetekst b{display:block;font:900 26px/1.1 var(--ks-titler)}
+.ks-bildetekst span{font-size:14px;opacity:.88}
+.ks-valg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ks-felt{position:relative;display:block;min-width:0;background:var(--ks-flate);border-radius:18px;overflow:hidden}
+.ks-felt[hidden]{display:none}
+.ks-felt small{position:absolute;left:18px;top:11px;font:500 13px/1.2 var(--ks-brod);color:var(--ks-dempet);pointer-events:none}
+.ks-gjest .ks-felt select{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;height:auto;margin:0;padding:30px 44px 12px 18px;border:0;border-radius:18px;background:none;color:var(--ks-tekst);font:600 16px/1.3 var(--ks-brod);text-overflow:ellipsis;cursor:pointer}
+.ks-gjest .ks-felt select option{background:var(--ks-flate);color:var(--ks-tekst)}
+.ks-felt::after{content:"";position:absolute;right:20px;top:26px;width:8px;height:8px;border:solid var(--ks-dempet);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.ks-niva{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ks-ok);transform:scaleX(0);transform-origin:left;transition:transform .12s linear;pointer-events:none}
+.ks-gjest #gowebcam,.ks-gjest #getPermissions{display:block;box-sizing:border-box;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:18px!important;border:0!important;border-radius:20px!important;background:#f9bd1e!important;color:#0a0a0b!important;font:900 24px/1.2 var(--ks-titler)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;outline-offset:3px;animation:none!important;cursor:pointer}
+.ks-gjest #gowebcam:hover:enabled{background:#ffd25e!important}
+.ks-gjest #gowebcam:disabled{background:var(--ks-flate)!important;color:var(--ks-dempet)!important;cursor:default}
+.ks-gjest :is(#gowebcam,#getPermissions,.ks-felt select):focus-visible{outline:3px solid var(--ks-tekst)!important}
+.ks-gjest .ks-felt select:focus-visible{outline-offset:-3px}
+.ks-gjest #gowebcam[style*="none"],.ks-gjest #getPermissions[style*="none"]{display:none!important}
+.ks-hjelp{margin:0!important;font:500 15px/1.45 var(--ks-brod)!important;color:var(--ks-dempet)!important;text-align:center}
+
+@media (max-width:700px){
+.ks-gjest #container-3{justify-content:flex-start;padding-left:18px!important;padding-right:18px!important}
+.ks-tittel{font-size:40px!important}
+.ks-gjest #add_camera_inner{flex:1;gap:12px}
+.ks-valg{grid-template-columns:1fr}
+.ks-gjest #add_camera_inner>.ks-valg+span{margin-top:auto!important}
+}
+/* Mobilen på tvers: bildet til venstre, valgene til høyre */
+@media (max-height:520px) and (orientation:landscape){
+.ks-gjest #container-3{max-width:none!important;padding-top:14px!important;padding-bottom:14px!important}
+.ks-tittel{font-size:30px!important;margin:8px 0!important}
+.ks-gjest #add_camera_inner{display:grid!important;grid-template-columns:1.2fr 1fr;gap:10px 16px;align-content:start}
+.ks-gjest #add_camera_inner>p:first-of-type{grid-row:1/span 4}
+.ks-valg{grid-template-columns:1fr;gap:8px}
+}
+
+/* Varsler fra VDO.Ninja */
+.ks-gjest #modalBackdrop{background:#000a!important}
+.ks-gjest .alertModal{border-radius:26px!important;background:var(--ks-flate)!important;color:var(--ks-tekst)!important;border:0!important}
+.ks-gjest .alertModal .alertModalInner{background:none!important;color:var(--ks-tekst)!important;font:600 16px/1.45 var(--ks-brod)!important}
+.ks-gjest .alertModal .modalClose{color:var(--ks-tekst)!important}
+
+/* Etter Bli med */
+.ks-linje{position:fixed;z-index:20;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:10px 18px 10px 14px;border-radius:18px;background:#1f1e1be6;color:#f5f2ed;font:500 14px/1.35 var(--ks-brod);pointer-events:none}
+.ks-linje svg{height:28px;width:auto;flex:none}
+.ks-linje b{display:block;font:900 19px/1.15 var(--ks-titler)}
+.ks-linje span{color:#cfcbc2}
+.ks-inne #controlButtons .controlPositioning,.ks-inne #subControlButtons{font-family:var(--ks-brod)}
+.ks-inne #subControlButtons{background:#1f1e1be6!important;border-radius:20px!important}
