@@ -1,0 +1,50 @@
+{
+	"titles": {
+		"mute-the-speaker-alt-a-": "Slå av lyden du hører (ALT + A)",
+		"mute-the-mic-ctrl-m-": "Slå av mikrofonen (CTRL/⌘ + M)",
+		"disable-the-camera-ctrl-b-": "Slå av kameraet (CTRL/⌘ + B)",
+		"share-a-screen-with-others": "Del skjermen",
+		"add-a-screen-share": "Del skjermen",
+		"full-screen-the-page": "Fullskjerm",
+		"cycle-the-cameras": "Bytt kamera",
+		"your-audio-and-video-settings": "Kamera og mikrofon",
+		"hangup-the-call": "Gå ut",
+		"mute-the-speaker": "Slå av lyden du hører",
+		"mute-the-mic": "Slå av mikrofonen",
+		"disable-the-camera": "Slå av kameraet",
+		"video-source-list": "Kameraer",
+		"toggle-the-chat": "Chat"
+	},
+	"innerHTML": {
+		"video-source": " Kamera ",
+		"select-audio-source": " Mikrofon ",
+		"no-audio": " Ingen lyd",
+		"select-output-source": " Høyttaler ",
+		"ask-for-permissions": "Gi tilgang til kamera og mikrofon",
+		"start": "Bli med",
+		"waiting-for-camera": "Henter kameraet",
+		"waiting-for-camera-to-load": "Henter kameraet",
+		"waiting-for-mic-to-load": "Henter mikrofonen",
+		"close-settings": "Lukk",
+		"settings": "Innstillinger",
+		"please-accept-permissions": "Si ja til kamera og mikrofon",
+		"mirror-video": "Speilvend bildet",
+		"max-resolution": "Høy oppløsning",
+		"balanced": "Balansert",
+		"smooth-cool": "Lav oppløsning",
+		"director-video-muted-you": "Studio har slått av kameraet ditt.",
+		"director-muted-you": "Studio har slått av mikrofonen din.",
+		"reload-page": "Last inn på nytt"
+	},
+	"placeholders": {},
+	"miscellaneous": {
+		"start": "Bli med",
+		"headphones-tip": "Bruk ørepropper, så unngår du ekko.",
+		"no-network": "Mistet nettet",
+		"no-network-details": "Mistet nettet. Sjekk internett på enheten din.",
+		"no-screen-share-supported": "Nettleseren kan ikke dele skjermen. Bruk Chrome eller Firefox på PC.",
+		"share-a-screen": "Del skjermen",
+		"stop-screen-sharing": "Slutt å dele skjermen",
+		"disable-video": "Slå av kameraet"
+	}
+}
