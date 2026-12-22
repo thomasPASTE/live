@@ -17,7 +17,13 @@
 	rot.classList.add("ks-gjest");
 	document.title = "Komplett Studio";
 	if (typeof session !== "undefined" && session) {
-		if (!p.has("ln") && !p.has("language")) session.language = "nb";
+		if (!p.has("ln") && !p.has("language")) {
+			// Bare tekstene gjesten ser · en fil i translations/ må ha alle nøklene i VDO.Ninja
+			session.language = "../gjest/nb";
+			new MutationObserver(function () {
+				if (rot.lang !== "nb") rot.lang = "nb";
+			}).observe(rot, { attributes: true, attributeFilter: ["lang"] });
+		}
 		// Studio sender bare lyd · uten dette tar en tom flis halve siden
 		if (harRetur) session.style = 1;
 	}
